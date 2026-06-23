@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - GlobeTrek Adventures</title>
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link href="style.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+    <!-- Navigation Header -->
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-globe-americas"></i>
+                GlobeTrek Adventures
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="guides.html">Travel Guides</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="navDashboard" style="display:none"><a href="dashboard.php">Dashboard</a></li>
+                <li id="navDashboard" style="display:none"><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            
+            <div class="nav-auth" id="navAuth">
+                <button class="btn btn-outline btn-sm" onclick="openModal('login')">Login</button>
+                <button class="btn btn-primary btn-sm" onclick="openModal('register')">Register</button>
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </div>
+            
+            <div class="nav-auth" id="navUser" style="display:none">
+                <span id="userName" style="margin-right:10px; font-weight:600; color:var(--dark);"></span>
+                <a href="logout.php" class="btn btn-outline btn-sm">Logout</a>
+                <span id="userName" style="margin-right:10px; font-weight:600;"></span>
+                <button class="btn btn-outline" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')">
+            <div class="mobile-toggle" onclick="toggleMobile()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+    <!-- ABOUT PAGE CONTENT -->
+    <section id="about" class="page-section active">
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page-section">
+        <div class="about-hero">
+            <h1>About GlobeTrek Adventures</h1>
+            <p>Your trusted partner in exploring the world since 2012</p>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="guides.html">FAQ</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt" style="margin-right:8px;"></i> Negombo, Sri Lanka</li>
+                    <li><i class="fas fa-phone" style="margin-right:8px;"></i> +94 31 222 3456</li>
+                    <li><i class="fas fa-envelope" style="margin-right:8px;"></i> info@globetrek.lk</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GlobeTrek Adventures. All rights reserved. Designed for educational purposes.</p>
+        </div>
+    </footer>
+    <!-- MODALS -->
+    <div class="modal-overlay" id="modalOverlay">
+        <!-- Login Modal -->
+        <div class="modal" id="loginModal" style="display:none;">
+            <div class="modal-header">
+                <h3>Welcome Back</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form action="login.php" method="POST">
+                    <div class="form-row">
+                        <label>Email</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Password</label>
+                        <input type="password" class="form-control" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+                </form>
+                <p style="text-align:center; margin-top:20px; color:var(--gray);">
+                    Don't have an account? <a href="#" onclick="switchModal('register')" style="color:var(--primary);">Register</a>
+                </p>
+            </div>
+        </div>
+        <!-- Register Modal -->
+        <div class="modal" id="registerModal" style="display:none;">
+            <div class="modal-header">
+                <h3>Create Account</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form action="register.php" method="POST" onsubmit="return validateRegisterForm(this);">
+                    <div class="form-row">
+                        <label>Full Name *</label>
+                        <input type="text" class="form-control" name="name" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Email *</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Phone Number</label>
+                        <input type="tel" class="form-control" name="phone">
+                    </div>
+                    <div class="form-row">
+                        <label>Password *</label>
+                        <input type="password" class="form-control" name="password" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Confirm Password *</label>
+                        <input type="password" class="form-control" id="regFormConfirm" required>
+                        <div class="error-message" id="regFormPassError">Passwords do not match</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Register</button>
+                </form>
+                <p style="text-align:center; margin-top:20px; color:var(--gray);">
+                    Already have an account? <a href="#" onclick="switchModal('login')" style="color:var(--primary);">Login</a>
+                </p>
+            </div>
+        </div>
+        <!-- Booking Modal -->
+        <div class="modal" id="bookingModal" style="display:none; max-width:600px;">
+            <div class="modal-header">
+                <h3>Book Your Trip</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form action="booking.php" method="POST">
+                    <div class="form-row">
+                        <label>Package</label>
+                        <input type="text" class="form-control" name="package_name" id="bookPackage" readonly>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <div class="form-row">
+                            <label>Full Name *</label>
+                            <input type="text" class="form-control" name="name" id="bookName" required>
+                        </div>
+                        <div class="form-row">
+                            <label>Email *</label>
+                            <input type="email" class="form-control" name="email" id="bookEmail" required>
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <div class="form-row">
+                            <label>Travelers *</label>
+                            <input type="number" class="form-control" name="travelers" id="bookTravelers" min="1" value="1" required>
+                        </div>
+                        <div class="form-row">
+                            <label>Travel Date *</label>
+                            <input type="date" class="form-control" name="travel_date" id="bookDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label>Special Requests</label>
+                        <textarea class="form-control" name="special_requests" id="bookRequests" rows="3"></textarea>
+                    </div>
+                    <div class="price-row" style="border-top:2px solid #eee; padding-top:15px; margin-top:15px;">
+                        <span>Total Cost:</span>
+                        <span class="price-total" id="bookTotal">$0</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:15px;">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Toast -->
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+    <!-- Back to Top -->
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
